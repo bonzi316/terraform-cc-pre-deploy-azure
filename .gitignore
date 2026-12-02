@@ -1,0 +1,64 @@
+# ==============================================================================
+# Terraform
+# ==============================================================================
+# Local .terraform directories and dependency lock file
+**/.terraform/*
+.terraform.lock.hcl
+
+# State files (contain sensitive credentials and SSH private keys!)
+*.tfstate
+*.tfstate.*
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Exclude all .tfvars and .tfvars.json files (contain sensitive variables)
+*.tfvars
+*.tfvars.json
+!terraform.tfvars.example
+
+# Saved Terraform plan files (may contain sensitive values)
+*.tfplan
+tfplan
+
+# Ignore override files (local developer overrides)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ignore CLI configuration files
+.terraformrc
+terraform.rc
+
+# ==============================================================================
+# Secrets, Keys, and Environment Files
+# ==============================================================================
+*.pem
+*.key
+*.pub
+*.pfx
+*.p12
+.env
+.env.*
+!.env.example
+
+# ==============================================================================
+# OS & Editor Files
+# ==============================================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs / Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local AI / Agent Rules
+AGENTS.md
+
+

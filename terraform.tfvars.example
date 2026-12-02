@@ -1,0 +1,38 @@
+# ==============================================================================
+# Example Terraform Variables for Zscaler Cloud Connector Azure Prerequisites
+# ==============================================================================
+# Copy this file to `terraform.tfvars` and fill in your values.
+# NEVER commit `terraform.tfvars` to Git (it is excluded by .gitignore).
+# ==============================================================================
+
+# Core Azure settings
+resource_group_name   = "rg-zscc-pov-canadacentral"
+location              = "canadacentral"
+name_prefix           = "cc-pov"
+role_assignment_scope = "subscription" # "subscription" or "resource_group"
+enable_vmss           = false          # Set to true if deploying Cloud Connector with VMSS
+
+# Azure Key Vault (Step 9)
+# A random suffix (default 6 chars) is appended to ensure global uniqueness (final name <= 24 chars).
+key_vault_name                 = "zscc-kv-pov-01"
+key_vault_random_suffix_length = 6
+key_vault_sku                  = "standard" # "standard" or "premium"
+kv_soft_delete_retention_days  = 90
+kv_purge_protection_enabled    = false # Set to true for production environments
+
+# Zscaler credentials (Step 10)
+# Obtained from the Zscaler Cloud & Branch Connector Admin Console (Steps 1-5)
+cc_api_key  = "<YOUR_ZSCALER_API_KEY>"
+cc_username = "<YOUR_CC_USERNAME>@<YOUR_DOMAIN>.zslogin.net"
+cc_password = "<YOUR_ZSCALER_PASSWORD>"
+
+# SSH Key Pair (Step 11)
+ssh_key_name               = "zscc-pov-ssh"
+store_ssh_key_in_key_vault = true
+
+# Common tags applied to all taggable resources
+tags = {
+  environment = "pov"
+  app         = "zscaler-cloud-connector"
+  owner       = "your-email@yourdomain.com"
+}
